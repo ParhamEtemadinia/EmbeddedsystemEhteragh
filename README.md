@@ -1,13 +1,15 @@
-# 🔥 EMBEDDED FIRE DETECTION & RESPONSE SYSTEM
+<div dir="rtl" align="right">
+
+<h1 dir="ltr" align="left">🔥 EMBEDDED FIRE DETECTION & RESPONSE SYSTEM</h1>
 
 <div align="center">
 
 ### سیستم کشف و اطفای حریق هوشمند
 **Embedded & Real-Time Systems — Academic Project**
 
-![Course](https://img.shields.io/badge/COURSE-Embedded%20%26%20Real--Time%20Systems-0891B2?style=for-the-badge)
-![Project](https://img.shields.io/badge/PROJECT-Fire%20Detection-7C3AED?style=for-the-badge)
-![Sessions](https://img.shields.io/badge/SESSIONS-01--12-2563EB?style=for-the-badge)
+<div dir="ltr" align="left">![Course](https://img.shields.io/badge/COURSE-Embedded%20%26%20Real--Time%20Systems-0891B2?style=for-the-badge)</div>
+<div dir="ltr" align="left">![Project](https://img.shields.io/badge/PROJECT-Fire%20Detection-7C3AED?style=for-the-badge)</div>
+<div dir="ltr" align="left">![Sessions](https://img.shields.io/badge/SESSIONS-01--12-2563EB?style=for-the-badge)</div>
 
 **پرهام اعتمادی‌نیا** · پروژه دانشگاهی
 
@@ -23,13 +25,17 @@
 
 ## 👨‍🎓 اطلاعات درس
 
-| مشخصات | اطلاعات |
-|---|---|
-| **عنوان فارسی درس** | سیستم‌های نهفته و بی‌درنگ |
-| **عنوان انگلیسی درس** | Embedded & Real-Time Systems |
-| **موضوع پروژه** | سیستم کشف و اطفای حریق هوشمند |
-| **استاد** | رسول‌زاده |
-| **دانشجو** | پرهام اعتمادی‌نیا |
+<div align="center">
+<table dir="rtl" align="center">
+<thead><tr><th dir="rtl" align="right">مشخصات</th><th dir="rtl" align="right">اطلاعات</th></tr></thead>
+<tbody>
+<tr><td dir="rtl" align="right">**عنوان فارسی درس**</td><td dir="rtl" align="right">سیستم‌های نهفته و بی‌درنگ</td></tr>
+<tr><td dir="rtl" align="right">**عنوان انگلیسی درس**</td><td dir="ltr" align="left">Embedded & Real-Time Systems</td></tr>
+<tr><td dir="rtl" align="right">**موضوع پروژه**</td><td dir="rtl" align="right">سیستم کشف و اطفای حریق هوشمند</td></tr>
+<tr><td dir="rtl" align="right">**استاد**</td><td dir="rtl" align="right">رسول‌زاده</td></tr>
+<tr><td dir="rtl" align="right">**دانشجو**</td><td dir="rtl" align="right">پرهام اعتمادی‌نیا</td></tr>
+</tbody></table>
+</div>
 
 ## 📚 منابع رسمی درس
 
@@ -50,20 +56,24 @@
 
 ## 🗂️ نقشه راه جلسات
 
-| جلسه | موضوع | فایل تمرین |
-|---:|---|---|
-| 01 | مدل‌سازی سیستم گسسته و FSM | [hw-01-fsm.md](hw-01-fsm.md) |
-| 02 | Extended FSM و مدیریت زمان | [hw-02-extended-fsm.md](hw-02-extended-fsm.md) |
-| 03 | ترکیب ماشین‌های حالت | [hw-03-composed-fsm.md](hw-03-composed-fsm.md) |
-| 04 | حسگرها، عملگرها و مبانی I/O | [hw-04-memory-map.md](hw-04-memory-map.md) |
-| 05 | پردازنده نهفته و اجرای سطح پایین | [hw-05-main.c](hw-05-main.c) |
-| 06 | معماری حافظه و بودجه حافظه | [hw-06-memory-budget.md](hw-06-memory-budget.md) |
-| 07 | آزمون میان‌ترم و مرور مباحث | [hw-07-midterm-review.md](hw-07-midterm-review.md) |
-| 08 | وقفه و روتین سرویس وقفه (ISR) | [hw-08-isr-pseudocode.c](hw-08-isr-pseudocode.c) |
-| 09 | RTOS و چندوظیفگی | [hw-09-rtos-tasks.c](hw-09-rtos-tasks.c) |
-| 10 | زمان‌بندی بی‌درنگ | [hw-10-real-time-scheduling.md](hw-10-real-time-scheduling.md) |
-| 11 | تحلیل کمی، WCET و بهینه‌سازی | [hw-11-wcet-optimization.md](hw-11-wcet-optimization.md) · [کد بهینه‌شده](hw-11-optimized.c) |
-| 12 | I2C / SPI / CAN و تحویل نهایی | [hw-12-communication-protocols.md](hw-12-communication-protocols.md) |
+<div align="center">
+<table dir="rtl" align="center">
+<thead><tr><th dir="rtl" align="right">جلسه</th><th dir="rtl" align="right">موضوع</th><th dir="rtl" align="right">فایل تمرین</th></tr></thead>
+<tbody>
+<tr><td align="center">01</td><td dir="rtl" align="right">مدل‌سازی سیستم گسسته و FSM</td><td dir="ltr" align="left">[hw-01-fsm.md](hw-01-fsm.md)</td></tr>
+<tr><td align="center">02</td><td dir="rtl" align="right">Extended FSM و مدیریت زمان</td><td dir="ltr" align="left">[hw-02-extended-fsm.md](hw-02-extended-fsm.md)</td></tr>
+<tr><td align="center">03</td><td dir="rtl" align="right">ترکیب ماشین‌های حالت</td><td dir="ltr" align="left">[hw-03-composed-fsm.md](hw-03-composed-fsm.md)</td></tr>
+<tr><td align="center">04</td><td dir="rtl" align="right">حسگرها، عملگرها و مبانی I/O</td><td dir="ltr" align="left">[hw-04-memory-map.md](hw-04-memory-map.md)</td></tr>
+<tr><td align="center">05</td><td dir="rtl" align="right">پردازنده نهفته و اجرای سطح پایین</td><td dir="ltr" align="left">[hw-05-main.c](hw-05-main.c)</td></tr>
+<tr><td align="center">06</td><td dir="rtl" align="right">معماری حافظه و بودجه حافظه</td><td dir="ltr" align="left">[hw-06-memory-budget.md](hw-06-memory-budget.md)</td></tr>
+<tr><td align="center">07</td><td dir="rtl" align="right">آزمون میان‌ترم و مرور مباحث</td><td dir="ltr" align="left">[hw-07-midterm-review.md](hw-07-midterm-review.md)</td></tr>
+<tr><td align="center">08</td><td dir="rtl" align="right">وقفه و روتین سرویس وقفه (ISR)</td><td dir="ltr" align="left">[hw-08-isr-pseudocode.c](hw-08-isr-pseudocode.c)</td></tr>
+<tr><td align="center">09</td><td dir="rtl" align="right">RTOS و چندوظیفگی</td><td dir="ltr" align="left">[hw-09-rtos-tasks.c](hw-09-rtos-tasks.c)</td></tr>
+<tr><td align="center">10</td><td dir="rtl" align="right">زمان‌بندی بی‌درنگ</td><td dir="ltr" align="left">[hw-10-real-time-scheduling.md](hw-10-real-time-scheduling.md)</td></tr>
+<tr><td align="center">11</td><td dir="rtl" align="right">تحلیل کمی، WCET و بهینه‌سازی</td><td dir="rtl" align="right">[hw-11-wcet-optimization.md](hw-11-wcet-optimization.md) · [کد بهینه‌شده](hw-11-optimized.c)</td></tr>
+<tr><td align="center">12</td><td dir="rtl" align="right">I2C / SPI / CAN و تحویل نهایی</td><td dir="ltr" align="left">[hw-12-communication-protocols.md](hw-12-communication-protocols.md)</td></tr>
+</tbody></table>
+</div>
 
 ## 🧪 شبیه‌ساز نرم‌افزاری و آزمون‌ها
 
@@ -73,7 +83,7 @@
 
 اجرای آزمون‌ها از ریشه مخزن:
 
-    python -m unittest discover -s tests -v
+<div dir="ltr" align="left">    python -m unittest discover -s tests -v</div>
 
 ## 🧩 طراحی اولیه سامانه
 
@@ -92,5 +102,7 @@
 **MODEL · SENSE · PROCESS · ANALYZE · DOCUMENT**
 
 <sub>یک پروژه آموزشی برای پیوند مفاهیم سیستم‌های نهفته و بی‌درنگ</sub>
+
+</div>
 
 </div>

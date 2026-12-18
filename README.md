@@ -7,9 +7,11 @@
 ### سیستم کشف و اطفای حریق هوشمند
 **Embedded & Real-Time Systems — Academic Project**
 
-<div dir="ltr" align="left">![Course](https://img.shields.io/badge/COURSE-Embedded%20%26%20Real--Time%20Systems-0891B2?style=for-the-badge)</div>
-<div dir="ltr" align="left">![Project](https://img.shields.io/badge/PROJECT-Fire%20Detection-7C3AED?style=for-the-badge)</div>
-<div dir="ltr" align="left">![Sessions](https://img.shields.io/badge/SESSIONS-01--12-2563EB?style=for-the-badge)</div>
+<div dir="ltr" align="left">
+  <img src="https://img.shields.io/badge/COURSE-Embedded%20%26%20Real--Time%20Systems-0891B2?style=for-the-badge" alt="Course: Embedded &amp; Real-Time Systems" />
+  <img src="https://img.shields.io/badge/PROJECT-Fire%20Detection-7C3AED?style=for-the-badge" alt="Project: Fire Detection" />
+  <img src="https://img.shields.io/badge/SESSIONS-01--12-2563EB?style=for-the-badge" alt="Sessions: 01–12" />
+</div>
 
 **پرهام اعتمادی‌نیا** · پروژه دانشگاهی
 

@@ -29,11 +29,11 @@
 <table dir="rtl" align="center">
 <thead><tr><th dir="rtl" align="right">مشخصات</th><th dir="rtl" align="right">اطلاعات</th></tr></thead>
 <tbody>
-<tr><td dir="rtl" align="right">**عنوان فارسی درس**</td><td dir="rtl" align="right">سیستم‌های نهفته و بی‌درنگ</td></tr>
-<tr><td dir="rtl" align="right">**عنوان انگلیسی درس**</td><td dir="ltr" align="left">Embedded & Real-Time Systems</td></tr>
-<tr><td dir="rtl" align="right">**موضوع پروژه**</td><td dir="rtl" align="right">سیستم کشف و اطفای حریق هوشمند</td></tr>
-<tr><td dir="rtl" align="right">**استاد**</td><td dir="rtl" align="right">رسول‌زاده</td></tr>
-<tr><td dir="rtl" align="right">**دانشجو**</td><td dir="rtl" align="right">پرهام اعتمادی‌نیا</td></tr>
+<tr><td dir="rtl" align="right"><strong>عنوان فارسی درس</strong></td><td dir="rtl" align="right">سیستم‌های نهفته و بی‌درنگ</td></tr>
+<tr><td dir="rtl" align="right"><strong>عنوان انگلیسی درس</strong></td><td dir="ltr" align="left">Embedded & Real-Time Systems</td></tr>
+<tr><td dir="rtl" align="right"><strong>موضوع پروژه</strong></td><td dir="rtl" align="right">سیستم کشف و اطفای حریق هوشمند</td></tr>
+<tr><td dir="rtl" align="right"><strong>استاد</strong></td><td dir="rtl" align="right">رسول‌زاده</td></tr>
+<tr><td dir="rtl" align="right"><strong>دانشجو</strong></td><td dir="rtl" align="right">پرهام اعتمادی‌نیا</td></tr>
 </tbody></table>
 </div>
 
@@ -60,18 +60,18 @@
 <table dir="rtl" align="center">
 <thead><tr><th dir="rtl" align="right">جلسه</th><th dir="rtl" align="right">موضوع</th><th dir="rtl" align="right">فایل تمرین</th></tr></thead>
 <tbody>
-<tr><td align="center">01</td><td dir="rtl" align="right">مدل‌سازی سیستم گسسته و FSM</td><td dir="ltr" align="left">[hw-01-fsm.md](hw-01-fsm.md)</td></tr>
-<tr><td align="center">02</td><td dir="rtl" align="right">Extended FSM و مدیریت زمان</td><td dir="ltr" align="left">[hw-02-extended-fsm.md](hw-02-extended-fsm.md)</td></tr>
-<tr><td align="center">03</td><td dir="rtl" align="right">ترکیب ماشین‌های حالت</td><td dir="ltr" align="left">[hw-03-composed-fsm.md](hw-03-composed-fsm.md)</td></tr>
-<tr><td align="center">04</td><td dir="rtl" align="right">حسگرها، عملگرها و مبانی I/O</td><td dir="ltr" align="left">[hw-04-memory-map.md](hw-04-memory-map.md)</td></tr>
-<tr><td align="center">05</td><td dir="rtl" align="right">پردازنده نهفته و اجرای سطح پایین</td><td dir="ltr" align="left">[hw-05-main.c](hw-05-main.c)</td></tr>
-<tr><td align="center">06</td><td dir="rtl" align="right">معماری حافظه و بودجه حافظه</td><td dir="ltr" align="left">[hw-06-memory-budget.md](hw-06-memory-budget.md)</td></tr>
-<tr><td align="center">07</td><td dir="rtl" align="right">آزمون میان‌ترم و مرور مباحث</td><td dir="ltr" align="left">[hw-07-midterm-review.md](hw-07-midterm-review.md)</td></tr>
-<tr><td align="center">08</td><td dir="rtl" align="right">وقفه و روتین سرویس وقفه (ISR)</td><td dir="ltr" align="left">[hw-08-isr-pseudocode.c](hw-08-isr-pseudocode.c)</td></tr>
-<tr><td align="center">09</td><td dir="rtl" align="right">RTOS و چندوظیفگی</td><td dir="ltr" align="left">[hw-09-rtos-tasks.c](hw-09-rtos-tasks.c)</td></tr>
-<tr><td align="center">10</td><td dir="rtl" align="right">زمان‌بندی بی‌درنگ</td><td dir="ltr" align="left">[hw-10-real-time-scheduling.md](hw-10-real-time-scheduling.md)</td></tr>
-<tr><td align="center">11</td><td dir="rtl" align="right">تحلیل کمی، WCET و بهینه‌سازی</td><td dir="rtl" align="right">[hw-11-wcet-optimization.md](hw-11-wcet-optimization.md) · [کد بهینه‌شده](hw-11-optimized.c)</td></tr>
-<tr><td align="center">12</td><td dir="rtl" align="right">I2C / SPI / CAN و تحویل نهایی</td><td dir="ltr" align="left">[hw-12-communication-protocols.md](hw-12-communication-protocols.md)</td></tr>
+<tr><td align="center">01</td><td dir="rtl" align="right">مدل‌سازی سیستم گسسته و FSM</td><td dir="ltr" align="left"><a href="hw-01-fsm.md">hw-01-fsm.md</a></td></tr>
+<tr><td align="center">02</td><td dir="rtl" align="right">Extended FSM و مدیریت زمان</td><td dir="ltr" align="left"><a href="hw-02-extended-fsm.md">hw-02-extended-fsm.md</a></td></tr>
+<tr><td align="center">03</td><td dir="rtl" align="right">ترکیب ماشین‌های حالت</td><td dir="ltr" align="left"><a href="hw-03-composed-fsm.md">hw-03-composed-fsm.md</a></td></tr>
+<tr><td align="center">04</td><td dir="rtl" align="right">حسگرها، عملگرها و مبانی I/O</td><td dir="ltr" align="left"><a href="hw-04-memory-map.md">hw-04-memory-map.md</a></td></tr>
+<tr><td align="center">05</td><td dir="rtl" align="right">پردازنده نهفته و اجرای سطح پایین</td><td dir="ltr" align="left"><a href="hw-05-main.c">hw-05-main.c</a></td></tr>
+<tr><td align="center">06</td><td dir="rtl" align="right">معماری حافظه و بودجه حافظه</td><td dir="ltr" align="left"><a href="hw-06-memory-budget.md">hw-06-memory-budget.md</a></td></tr>
+<tr><td align="center">07</td><td dir="rtl" align="right">آزمون میان‌ترم و مرور مباحث</td><td dir="ltr" align="left"><a href="hw-07-midterm-review.md">hw-07-midterm-review.md</a></td></tr>
+<tr><td align="center">08</td><td dir="rtl" align="right">وقفه و روتین سرویس وقفه (ISR)</td><td dir="ltr" align="left"><a href="hw-08-isr-pseudocode.c">hw-08-isr-pseudocode.c</a></td></tr>
+<tr><td align="center">09</td><td dir="rtl" align="right">RTOS و چندوظیفگی</td><td dir="ltr" align="left"><a href="hw-09-rtos-tasks.c">hw-09-rtos-tasks.c</a></td></tr>
+<tr><td align="center">10</td><td dir="rtl" align="right">زمان‌بندی بی‌درنگ</td><td dir="ltr" align="left"><a href="hw-10-real-time-scheduling.md">hw-10-real-time-scheduling.md</a></td></tr>
+<tr><td align="center">11</td><td dir="rtl" align="right">تحلیل کمی، WCET و بهینه‌سازی</td><td dir="rtl" align="right"><a href="hw-11-wcet-optimization.md">hw-11-wcet-optimization.md</a> · <a href="hw-11-optimized.c">کد بهینه‌شده</a></td></tr>
+<tr><td align="center">12</td><td dir="rtl" align="right">I2C / SPI / CAN و تحویل نهایی</td><td dir="ltr" align="left"><a href="hw-12-communication-protocols.md">hw-12-communication-protocols.md</a></td></tr>
 </tbody></table>
 </div>
 

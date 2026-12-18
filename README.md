@@ -52,8 +52,18 @@
 | 08 | وقفه و روتین سرویس وقفه (ISR) | [hw-08-isr-pseudocode.c](hw-08-isr-pseudocode.c) |
 | 09 | RTOS و چندوظیفگی | [hw-09-rtos-tasks.c](hw-09-rtos-tasks.c) |
 | 10 | زمان‌بندی بی‌درنگ | [hw-10-real-time-scheduling.md](hw-10-real-time-scheduling.md) |
-| 11 | تحلیل کمی، WCET و بهینه‌سازی | [hw-11-wcet-optimization.md](hw-11-wcet-optimization.md) |
+| 11 | تحلیل کمی، WCET و بهینه‌سازی | [hw-11-wcet-optimization.md](hw-11-wcet-optimization.md) · [کد بهینه‌شده](hw-11-optimized.c) |
 | 12 | I2C / SPI / CAN و تحویل نهایی | [hw-12-communication-protocols.md](hw-12-communication-protocols.md) |
+
+## 🧪 شبیه‌ساز نرم‌افزاری و آزمون‌ها
+
+- [مدل شبیه‌سازی Python](src/fire_system.py)
+- [آزمون‌های خودکار](tests/test_fire_system.py)
+- [نمونه C جلسه ۱۱ برای بافر ثابت و اعتبارسنجی ورودی](hw-11-optimized.c)
+
+اجرای آزمون‌ها از ریشه مخزن:
+
+    python -m unittest discover -s tests -v
 
 ## 🧩 طراحی اولیه سامانه
 

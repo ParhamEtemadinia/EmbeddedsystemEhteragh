@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Smart Fire Detection IDE</title>
+<meta name="claude:search" content="A dark electronics simulator for a smart fire detection and extinguishing system. Edit Python logic, move temperature, smoke and gas sliders, and watch an ESP32 circuit respond with a serial monitor.">
+<style>
+:root{color-scheme:dark;--bg:#05070f;--navy:#0c1128;--line:#232c55;--text:#dfe5ff;--dim:#8a94c0;--violet:#8b5cf6;--blue:#2f9bff}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:13px system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;background:var(--navy);border-bottom:2px solid var(--violet)}
+header b{margin-right:8px;font-size:15px}
+button{background:#161d40;color:var(--text);border:1px solid var(--line);border-radius:4px;padding:5px 10px;cursor:pointer;font:inherit}
+button:hover,button.on{border-color:var(--blue)}button:focus-visible{outline:2px solid var(--blue)}button:disabled{opacity:.4}
+#state{margin-left:auto;font-weight:700;padding:4px 12px;border:1px solid currentColor;border-radius:4px}
+main{flex:1;display:flex;min-height:0;position:relative}
+aside{width:38%;min-width:320px;display:flex;flex-direction:column;background:var(--navy);transition:margin .3s}
+aside.closed{margin-left:calc(-1 * max(38%,320px))}
+nav{display:flex;gap:4px;padding:6px}
+section{display:none;flex:1;min-height:0;overflow:auto;padding:0 8px 8px}section.on{display:flex;flex-direction:column}
+#engine{color:var(--dim);margin:2px 0 6px}
+#toggle{align-self:center;padding:18px 3px;z-index:3;margin-right:-22px;position:relative}
+.ed{flex:1;display:flex;min-height:0;overflow:auto;background:var(--bg);align-items:flex-start}
+.ed pre,textarea{margin:0;padding:8px;font:12px/18px ui-monospace,Consolas,monospace;white-space:pre;tab-size:4}
+#gutter{color:#56609a;text-align:right;user-select:none}
+.area{position:relative;flex:1;min-width:max-content;min-height:100%}
+textarea{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;resize:none;color:transparent;caret-color:#fff;overflow:hidden}
+.k{color:#b794ff}.s{color:#7ee0a5}.c{color:#6c76a8}.n{color:#ffb86b}.f{color:#59b4ff}
+#log{white-space:pre-wrap;margin:6px 0;font:12px/1.6 ui-monospace,monospace}
+.WARNING{color:#ffc233}.DANGER{color:#ff4d68}.NORMAL{color:#3ddc84}
+article{border-bottom:1px solid var(--line);padding:8px 0}article p{margin:3px 0;color:var(--dim)}
+#stage{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+#board{flex:1;min-height:0;width:100%;touch-action:none;cursor:grab;background:var(--bg) linear-gradient(#141b3a 1px,transparent 1px) 0 0/22px 22px;background-image:linear-gradient(#141b3a 1px,transparent 1px),linear-gradient(90deg,#141b3a 1px,transparent 1px)}
+#board text{fill:#dfe5ff;font:12px system-ui}#board .pin{font-size:10px;fill:#aab4e8}#board .lcd{font:19px ui-monospace,monospace;fill:#0b2410;white-space:pre}
+.part{cursor:pointer}.part.sel>rect:first-of-type{stroke:var(--blue);stroke-width:3}
+.wire{fill:none;stroke-width:3;stroke-linejoin:round;opacity:.65}.wire.live{opacity:1;stroke-dasharray:9 5;animation:f .5s linear infinite}
+@keyframes f{to{stroke-dashoffset:-14}}
+.spin{animation:r .6s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes r{to{transform:rotate(360deg)}}
+#zoom{position:absolute;right:8px;top:8px;display:flex;gap:4px}
+#info{position:absolute;left:28px;top:8px;right:140px;color:var(--dim);pointer-events:none}
+#dock{background:var(--navy);border-top:1px solid var(--line);padding:8px 24px}
+#sliders{display:flex;gap:16px;flex-wrap:wrap}#sliders label{flex:1;min-width:150px}#sliders input{width:100%;accent-color:var(--violet)}
+#scen{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}#rt{color:var(--dim)}
+@media(max-width:760px){aside{position:absolute;inset:0 28px 0 0;width:auto;min-width:0;z-index:2}aside.closed{margin:0;display:none}#toggle{position:absolute;right:0;top:45%;margin:0;left:auto}aside.closed+#toggle{right:auto;left:0}#info{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<header>
+<b>Fire Detection IDE</b>
+<button id="start">▶ Start</button><button id="stop">■ Stop</button><button id="restart">↻ Restart</button><button id="reset">Reset circuit</button><button id="mute">Sound off</button>
+<span id="state">STOPPED</span>
+</header>
+<main>
+<aside id="side">
+<nav><button data-t="code" class="on">Python</button><button data-t="parts">Components</button><button data-t="serial">Serial Monitor</button></nav>
+<section id="code" class="on"><p id="engine">Loading Python…</p><div class="ed"><pre id="gutter"></pre><div class="area"><pre id="hl"></pre><textarea id="src-edit" spellcheck="false" wrap="off" aria-label="Python code"></textarea></div></div></section>
+<section id="parts"></section>
+<section id="serial"><button id="clear">Clear</button><pre id="log"></pre></section>
+</aside>
+<button id="toggle" aria-label="Toggle panel">‹</button>
+<div id="stage">
+<svg id="board" aria-label="Circuit"></svg>
+<div id="zoom"><button id="zin">+</button><button id="zout">−</button><button id="fit">Fit</button></div>
+<div id="info">Select a component. Drag to pan, scroll or pinch to zoom.</div>
+<div id="dock">
+<div id="sliders"></div>
+<div id="scen"></div>
+<div id="rt">Cycle 0</div>
+</div></div></main>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<script type="text/python" id="py">
+# Smart Fire Detection & Extinguishing System
+# Edit, then press Restart to apply.
+
+WARN = {"temp": 45, "smoke": 300, "gas": 400}
+DANGER = {"temp": 60, "smoke": 600, "gas": 800}
+
+
+class Sensors:
+    def read(self, temp, smoke, gas):
+        return {"temp": temp, "smoke": smoke, "gas": gas}
+
+
+class FireDetector:
+    def over(self, data, limits):
+        return [name for name in limits if data[name] >= limits[name]]
+
+    def classify(self, data):
+        if self.over(data, DANGER):
+            return "DANGER"
+        if self.over(data, WARN):
+            return "WARNING"
+        return "NORMAL"
+
+
+class Actuators:
+    def outputs(self, state, data):
+        out = {"state": state, "buzzer": False, "pump": False, "fan": False,
+               "lcd1": "SYSTEM NORMAL",
+               "lcd2": "T:{}C S:{}".format(data["temp"], data["smoke"])}
+        if state == "WARNING":
+            out["buzzer"] = True
+            out["fan"] = True
+            out["lcd1"] = "WARNING!"
+        elif state == "DANGER":
+            out["buzzer"] = True
+            out["pump"] = True
+            # Fan stays off so it does not feed the fire
+            out["lcd1"] = "DANGER! FIRE"
+            out["lcd2"] = "PUMP ACTIVE"
+        return out
+
+
+sensors = Sensors()
+detector = FireDetector()
+actuators = Actuators()
+last_state = None
+
+
+def loop(temp, smoke, gas):
+    """One real-time cycle: read, decide, act."""
+    global last_state
+    data = sensors.read(temp, smoke, gas)
+    state = detector.classify(data)
+    if state != last_state:
+        print("State -> {} (T={} smoke={} gas={})".format(state, temp, smoke, gas))
+        last_state = state
+    return actuators.outputs(state, data)
+</script>
+<script>
+const $=id=>document.getElementById(id), board=$('board'), edit=$('src-edit');
+const SENS=[['temp','Temperature','°C',0,100,25],['smoke','Smoke','ppm',0,1000,80],['gas','Gas','ppm',0,1000,120]];
+const val={}, OFF={state:'STOPPED',buzzer:false,pump:false,fan:false,lcd1:'SIMULATION',lcd2:'STOPPED'};
+let timer=null, pyLoop=null, cycle=0, out=OFF, muted=true, audio;
+
+// id, name, x, y, w, h, pin, wire colour, wire path, spec
+const P=[
+['esp','ESP32 DevKit',390,170,220,300,'','','','Dual-core 240 MHz, 3.3 V logic, Wi-Fi. Runs the control loop.'],
+['temp','DHT22 temperature',40,40,170,100,'GPIO4','#ff8a3d','M210 90H300V210H390','-40 to 80 °C, ±0.5 °C, one-wire digital. 3.3 V.'],
+['smoke','MQ-2 smoke',40,220,170,100,'GPIO34','#d5dcff','M210 270H320V270H390','Analog, 5 V heater. Divide the output down to 3.3 V.'],
+['gas','MQ-5 gas',40,400,170,100,'GPIO35','#ffe14d','M210 450H340V330H390','LPG / natural gas, analog, 5 V heater. Needs a divider.'],
+['lcd','LCD 16x2 (I2C)',370,20,260,100,'SDA 21 / SCL 22','#2f9bff','M500 120V170','HD44780 with PCF8574 backpack, address 0x27, 5 V.'],
+['buzzer','Buzzer',790,20,170,90,'GPIO25','#c084fc','M610 210H660V65H790','Active buzzer. Pulses in WARNING, continuous in DANGER.'],
+['pump','Water pump',790,140,170,110,'GPIO26','#22d3ee','M610 260H790','5 V DC pump. Drive via relay with external supply.'],
+['fan','Vent fan',790,280,170,110,'GPIO27','#f472b6','M610 320H790','5 V DC fan. Drive via relay or MOSFET.'],
+['g','Green LED',660,510,80,100,'GPIO16','#3ddc84','M610 370H700V510','NORMAL indicator, 220 Ω resistor.'],
+['y','Yellow LED',760,510,80,100,'GPIO17','#ffc233','M610 400H650V480H800V510','WARNING indicator, 220 Ω resistor.'],
+['r','Red LED',860,510,80,100,'GPIO18','#ff4d68','M610 430H630V460H900V510','DANGER indicator, 220 Ω resistor.']];
+
+function art(id,x,y,w,h){const cx=x+w/2,cy=y+h/2+10;
+ if(id=='esp')return `<rect x="${x+60}" y="${y+25}" width="100" height="100" fill="#8d96a8"/><text x="${x+77}" y="${y+80}" style="fill:#111">WROOM-32</text><rect x="${x+85}" y="${y+270}" width="50" height="30" fill="#bbb"/>`+Array.from({length:14},(_,i)=>`<circle cx="${x+8}" cy="${y+30+i*19}" r="4" fill="#e8c35a"/><circle cx="${x+w-8}" cy="${y+30+i*19}" r="4" fill="#e8c35a"/>`).join('');
+ if(id=='temp')return `<rect x="${cx-28}" y="${y+28}" width="56" height="60" rx="5" fill="#eef"/><path d="M${cx-18} ${y+40}h36m-36 12h36m-36 12h36m-36 12h36" stroke="#667" stroke-width="4"/>`;
+ if(id=='smoke'||id=='gas')return `<circle cx="${cx}" cy="${cy}" r="30" fill="#b9c0d0"/><circle cx="${cx}" cy="${cy}" r="21" fill="#555e75" stroke="#222" stroke-dasharray="3"/>`;
+ if(id=='lcd')return `<rect x="${x+12}" y="${y+25}" width="236" height="66" fill="#9be15d"/><text id="l1" class="lcd" x="${x+40}" y="${y+52}"></text><text id="l2" class="lcd" x="${x+40}" y="${y+78}"></text>`;
+ if(id=='buzzer')return `<circle cx="${cx}" cy="${cy}" r="28" fill="#111" stroke="#667"/><circle cx="${cx}" cy="${cy}" r="7" fill="#444"/><text id="beep" x="${cx+38}" y="${cy+4}"></text>`;
+ if(id=='pump')return `<rect x="${cx-55}" y="${cy-25}" width="70" height="55" rx="20" fill="#2563a8"/><path d="M${cx+15} ${cy}h35v35" stroke="#7a86a8" stroke-width="10" fill="none"/><path id="water" d="M${cx+50} ${cy+37}v35m-10 -30v30m20 -30v30" stroke="#38bdf8" stroke-width="4" stroke-dasharray="7 5" class="wire live"/>`;
+ if(id=='fan')return `<circle cx="${cx}" cy="${cy}" r="40" fill="#111a33" stroke="#667"/><g id="blades"><circle cx="${cx}" cy="${cy}" r="36" fill="none"/>${[0,120,240].map(a=>`<ellipse cx="${cx}" cy="${cy-19}" rx="11" ry="18" fill="#8b9bd0" transform="rotate(${a} ${cx} ${cy})"/>`).join('')}</g>`;
+ return `<circle id="led-${id}" cx="${cx}" cy="${cy}" r="20" stroke="#fff" stroke-opacity=".3"/>`;}
+
+board.innerHTML='<g id="world">'+P.map(p=>p[8]?`<path id="w-${p[0]}" class="wire" stroke="${p[7]}" d="${p[8]}"/>`:'').join('')+
+P.map(([id,n,x,y,w,h,pin])=>`<g class="part" data-id="${id}" tabindex="0"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${id=='esp'?'#131a2e':'#10214a'}" stroke="#46548f"/><text x="${x+8}" y="${y+16}">${n}</text>${art(id,x,y,w,h)}<text class="pin" x="${x+8}" y="${y+h-5}">${pin?pin+'  VCC GND':'3V3  5V  GND'}</text></g>`).join('')+
+P.filter(p=>p[8]).map((p,i)=>{const right=p[2]>600,left=p[2]<300;const y={temp:210,smoke:270,gas:330,buzzer:210,pump:260,fan:320,g:370,y:400,r:430}[p[0]];return left||right?`<text class="pin" x="${left?404:560}" y="${y+4}">${p[6]}</text>`:'<text class="pin" x="505" y="185">21 / 22</text>'}).join('')+'</g>';
+
+// Pan and zoom
+let v={x:0,y:0,w:1000,h:640};
+const show=()=>board.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);
+const zoom=k=>{const w=Math.min(2500,Math.max(250,v.w*k));k=w/v.w;v.x+=v.w*(1-k)/2;v.y+=v.h*(1-k)/2;v.w=w;v.h*=k;show()};
+const fit=()=>{v={x:0,y:0,w:1000,h:640};show()};
+$('zin').onclick=()=>zoom(.8);$('zout').onclick=()=>zoom(1.25);$('fit').onclick=fit;
+board.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.1:.9)},{passive:false});
+const pts=new Map();
+board.onpointerdown=e=>{pts.set(e.pointerId,e);const g=e.target.closest('.part');if(g)select(g.dataset.id)};
+board.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const a=[...pts.values()];
+ if(a.length==2){const b=a.find(q=>q!==o),d=q=>Math.hypot(q.clientX-b.clientX,q.clientY-b.clientY);zoom(d(o)/(d(e)||1))}
+ else{const s=1/board.getScreenCTM().a;v.x-=(e.clientX-o.clientX)*s;v.y-=(e.clientY-o.clientY)*s;show()}pts.set(e.pointerId,e)};
+['pointerup','pointercancel','pointerleave'].forEach(n=>board.addEventListener(n,e=>pts.delete(e.pointerId)));
+function select(id){const p=P.find(p=>p[0]==id);document.querySelectorAll('.part').forEach(g=>g.classList.toggle('sel',g.dataset.id==id));$('info').textContent=`${p[1]} ${p[6]}: ${p[9]}`}
+board.onkeydown=e=>{if(e.key=='Enter'&&e.target.dataset.id)select(e.target.dataset.id)};
+$('parts').innerHTML=P.map(p=>`<article><b>${p[1]}</b> ${p[6]}<p>${p[9]}</p></article>`).join('')+'<article><p>Power and ground are shown as labels, not wires. Pump and fan need a separate supply with common ground.</p></article>';
+
+// Serial monitor
+function log(msg,cls=''){const s=document.createElement('span');s.className=cls;s.textContent=`[${new Date().toLocaleTimeString()}] ${msg}\n`;$('log').append(s);while($('log').childNodes.length>300)$('log').firstChild.remove();$('serial').scrollTop=1e9}
+$('clear').onclick=()=>$('log').textContent='';
+
+// Editor
+function paint(){const code=edit.value,re=/(#.*)|("[^"\n]*"|'[^'\n]*')|\b(class|def|return|if|elif|else|for|in|global|True|False|None|and|or|not|import|from|while)\b|\b(\d+)\b|\b(\w+)(?=\()/g;
+ $('hl').innerHTML=code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(re,(m,c,s,k,n,f)=>`<span class="${c?'c':s?'s':k?'k':n?'n':'f'}">${m}</span>`)+'\n';
+ $('gutter').textContent=code.split('\n').map((_,i)=>i+1).join('\n')}
+edit.oninput=paint;
+edit.onkeydown=e=>{if(e.key=='Tab'&&!e.shiftKey){e.preventDefault();edit.setRangeText('    ',edit.selectionStart,edit.selectionEnd,'end');paint()}if(e.key=='Escape')edit.blur()};
+
+// Python execution (Skulpt)
+function compile(){pyLoop=null;if(!window.Sk){$('engine').textContent='Python interpreter did not load. Check your connection and reload.';return false}
+ Sk.configure({output:t=>t.trim()&&log(t.trim()),__future__:Sk.python3,read:f=>Sk.builtinFiles.files[f]});Sk.execLimit=1000;
+ try{Sk.execStart=new Date();const m=Sk.importMainWithBody('main',false,edit.value);pyLoop=m.$d.loop;if(!pyLoop)throw'loop(temp, smoke, gas) is missing';$('engine').textContent='Runs in your browser with Skulpt (not ESP32 firmware). Restart applies edits.';return true}
+ catch(e){log('Python error: '+e,'DANGER');return false}}
+
+function render(){$('state').textContent=out.state;$('state').className=out.state;$('l1').textContent=String(out.lcd1).slice(0,16);$('l2').textContent=String(out.lcd2).slice(0,16);
+ const led={g:out.state=='NORMAL',y:out.state=='WARNING',r:out.state=='DANGER'};
+ for(const [id,c] of [['g','#3ddc84'],['y','#ffc233'],['r','#ff4d68']])$('led-'+id).setAttribute('fill',led[id]?c:'#333a55');
+ const on={...led,buzzer:out.buzzer,pump:out.pump,fan:out.fan,lcd:!!timer,temp:!!timer,smoke:!!timer,gas:!!timer};
+ for(const id in on)$('w-'+id).classList.toggle('live',!!on[id]);
+ $('blades').setAttribute('class',out.fan?'spin':'');$('water').style.display=out.pump?'':'none';$('beep').textContent=out.buzzer?')))':'';
+ $('start').disabled=!!timer;$('stop').disabled=!timer}
+
+function beep(){if(muted||!out.buzzer||(out.state=='WARNING'&&cycle%2))return;const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=out.state=='DANGER'?1400:900;g.gain.value=.05;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+(out.state=='DANGER'?.45:.15))}
+
+function tick(){const t0=performance.now();try{Sk.execStart=new Date();const r=Sk.ffi.remapToJs(Sk.misceval.callsimArray(pyLoop,SENS.map(s=>Sk.ffi.remapToPy(val[s[0]]))));
+ if(!['NORMAL','WARNING','DANGER'].includes(r.state))throw'invalid state';
+ if(r.state!=out.state){const acts=['buzzer','pump','fan'].filter(k=>r[k]).join(', ')||'none';log(`${r.state}: LCD "${r.lcd1}", active outputs: ${acts}`,r.state)}
+ out=r;cycle++;const ms=performance.now()-t0;$('rt').textContent=`Sense → decide → act every 500 ms. Cycle ${cycle}, ${ms.toFixed(1)} ms, deadline ${ms<500?'met':'missed'}. Buzzer ${r.buzzer?'on':'off'}, pump ${r.pump?'on':'off'}, fan ${r.fan?'on':'off'}.`;
+ if(cycle%6==0)log(`T=${val.temp}°C smoke=${val.smoke}ppm gas=${val.gas}ppm`);render();beep()}
+ catch(e){log('Python error: '+e,'DANGER');stop()}}
+function start(){if(timer||!compile())return;cycle=0;log('Simulation started');timer=setInterval(tick,500);tick();render()}
+function stop(){if(timer)log('Simulation stopped');clearInterval(timer);timer=null;out=OFF;render()}
+
+$('sliders').innerHTML=SENS.map(([k,n,u,a,b,d])=>`<label>${n}: <b id="v-${k}"></b> ${u}<input id="i-${k}" type="range" min="${a}" max="${b}" value="${d}"></label>`).join('');
+function set(k,x){val[k]=+x;$('i-'+k).value=x;$('v-'+k).textContent=x}
+SENS.forEach(s=>{set(s[0],s[5]);$('i-'+s[0]).oninput=e=>set(s[0],e.target.value)});
+[['Normal',25,80,120],['Overheating',50,100,120],['Smouldering',32,450,150],['Gas leak',28,90,600],['Full fire',80,850,700]].forEach(([n,...x])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{SENS.forEach((s,i)=>set(s[0],x[i]));log('Scenario: '+n)};$('scen').append(b)});
+
+$('start').onclick=start;$('stop').onclick=stop;
+$('restart').onclick=()=>{stop();start()};
+$('reset').onclick=()=>{stop();SENS.forEach(s=>set(s[0],s[5]));$('log').textContent='';$('rt').textContent='Cycle 0';fit();log('Circuit reset. Your code is kept.')};
+$('mute').onclick=()=>{muted=!muted;audio=audio||new AudioContext();audio.resume();$('mute').textContent=muted?'Sound off':'Sound on'};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>document.querySelectorAll('nav button,section').forEach(e=>e.classList.toggle('on',e===b||e.id==b.dataset.t)));
+$('toggle').onclick=()=>$('toggle').textContent=$('side').classList.toggle('closed')?'›':'‹';
+if(innerWidth<=760)$('toggle').click();
+
+(async()=>{try{edit.value=$('py')?$('py').textContent.trim():await(await fetch('main.py')).text()}catch(e){edit.value='# Could not load main.py. Run: python -m http.server'}paint();compile();fit();render()})();
+</script>
+</body></html>

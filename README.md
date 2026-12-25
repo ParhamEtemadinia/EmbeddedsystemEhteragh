@@ -97,6 +97,10 @@
 
 ## 🧪 شبیه‌ساز نرم‌افزاری و آزمون‌ها
 
+- **[اجرای شبیه‌ساز تعاملی (Live Demo)](https://htmlpreview.github.io/?https://github.com/ParhamEtemadinia/EmbeddedsystemEhteragh/blob/main/simulator/fire-detection-ide.html)** — محیط تعاملی ESP32، سنسورها، ویرایشگر Python و Serial Monitor.
+- [مشاهده فایل شبیه‌ساز](simulator/fire-detection-ide.html)
+
+
 - [مدل شبیه‌سازی Python](src/fire_system.py)
 - [آزمون‌های خودکار](tests/test_fire_system.py)
 - [نمونه C جلسه ۱۱ برای بافر ثابت و اعتبارسنجی ورودی](hw-11-optimized.c)
